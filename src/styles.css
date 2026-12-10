@@ -1,0 +1,180 @@
+:root {
+  --fond: #12141a;
+  --fond-2: #1a1d26;
+  --fond-3: #232733;
+  --trait: #2f3442;
+  --texte: #e6e8ee;
+  --doux: #9aa1b2;
+  --accent: #6fa8ff;
+  --ok: #56c07a;
+  --alerte: #e8a33d;
+  --negatif: #e2685f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 15px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.app { max-width: 1080px; margin: 0 auto; padding: 24px 20px 60px; }
+
+h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.02em; }
+h2 { margin: 0 0 6px; font-size: 22px; }
+h3 { margin: 22px 0 8px; font-size: 16px; }
+h4 { margin: 12px 0 6px; font-size: 14px; color: var(--doux); }
+
+.premisse {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  background: var(--fond-2);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  color: var(--doux);
+}
+.premisse strong { color: var(--texte); }
+
+.chapeau { color: var(--doux); max-width: 78ch; margin: 0 0 18px; }
+.chapeau strong { color: var(--texte); }
+.note { color: var(--doux); font-size: 13px; }
+
+.barre {
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+  margin-bottom: 16px; font-size: 14px;
+}
+.barre select {
+  background: var(--fond-3); color: var(--texte);
+  border: 1px solid var(--trait); border-radius: 5px; padding: 5px 8px;
+}
+.fichier { cursor: pointer; color: var(--accent); }
+.fichier input { display: none; }
+.donnees { color: var(--doux); }
+.alerte { color: var(--alerte); }
+
+nav { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--trait); }
+nav button {
+  display: flex; flex-direction: column; gap: 1px;
+  background: none; border: none; border-bottom: 2px solid transparent;
+  color: var(--doux); padding: 9px 14px; cursor: pointer; text-align: left;
+  font: inherit;
+}
+nav button:hover { color: var(--texte); }
+nav button.actif { color: var(--texte); border-bottom-color: var(--accent); }
+nav .titre { font-weight: 600; font-size: 15px; }
+nav .sous { font-size: 12px; opacity: 0.75; }
+
+main { padding-top: 24px; }
+
+.cartes { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+.carte {
+  flex: 1 1 170px; background: var(--fond-2); border: 1px solid var(--trait);
+  border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px;
+}
+.carte .valeur { font-size: 21px; font-weight: 650; letter-spacing: -0.01em; }
+.carte .etiquette { font-size: 12px; color: var(--doux); }
+.carte.positif .valeur { color: var(--ok); }
+.carte.negatif .valeur { color: var(--negatif); }
+
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--trait); }
+th { color: var(--doux); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.compacte td { padding: 4px 8px; font-size: 13px; }
+
+.encart {
+  background: var(--fond-2); border: 1px solid var(--trait);
+  border-radius: 8px; padding: 4px 18px 16px; margin: 22px 0;
+}
+.encart.attention { border-color: #4a3f26; background: #1e1a14; }
+.encart p { max-width: 80ch; }
+
+.verdict { border-radius: 8px; padding: 14px 16px; margin: 16px 0; border: 1px solid var(--trait); }
+.verdict.ok { border-color: #2c4a35; background: #16211a; }
+.verdict.alerte { border-color: #4a3f26; background: #1e1a14; }
+.verdict .score { display: flex; gap: 20px; font-variant-numeric: tabular-nums; font-weight: 600; margin-bottom: 6px; }
+.verdict p { margin: 0; color: var(--doux); }
+
+.barres {
+  display: flex; align-items: stretch; gap: 2px; height: 215px;
+  padding: 10px 0 0; margin: 10px 0 6px; overflow-x: auto;
+}
+.barre-num { display: flex; flex-direction: column; flex: 1 1 0; min-width: 13px; }
+.barre-num .zone { position: relative; flex: 1; }
+.barre-num .tige {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: var(--accent); border-radius: 2px 2px 0 0; opacity: 0.85;
+}
+.barre-num.hors .tige { background: var(--alerte); }
+/* La bande d'un tirage equitable : un lisere haut et bas, sinon elle se perd
+   derriere les barres et le lecteur ne voit plus a quoi il compare. */
+.barre-num .bande {
+  position: absolute; left: -1px; right: -1px;
+  background: rgba(255, 255, 255, 0.07);
+  border-top: 1px dashed rgba(255, 255, 255, 0.38);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.38);
+  pointer-events: none;
+}
+.barre-num .num {
+  padding-top: 4px; text-align: center; font-size: 9px; color: var(--doux);
+  font-variant-numeric: tabular-nums;
+}
+
+.deux-colonnes { display: flex; flex-wrap: wrap; gap: 28px; }
+.deux-colonnes > * { flex: 1 1 260px; }
+.liste-num { list-style: none; padding: 0; margin: 0; }
+.liste-num li { padding: 4px 0; border-bottom: 1px solid var(--trait); font-variant-numeric: tabular-nums; }
+
+.reglages { background: var(--fond-2); border: 1px solid var(--trait); border-radius: 8px; padding: 14px 16px; }
+.reglages label { display: block; font-size: 14px; }
+.reglages input[type='range'] { width: 100%; margin-top: 8px; accent-color: var(--accent); }
+
+.grille-choix { display: flex; flex-wrap: wrap; gap: 4px; margin: 14px 0 8px; }
+.case {
+  width: 34px; height: 34px; border-radius: 5px; cursor: pointer;
+  background: var(--fond-3); color: var(--texte);
+  border: 1px solid var(--trait); font: inherit; font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.case.date { background: #33283a; border-color: #4a3a55; }
+.case:hover { border-color: var(--accent); }
+.case.prise { background: var(--accent); color: #0d1220; border-color: var(--accent); font-weight: 700; }
+
+.remarques { color: var(--doux); max-width: 80ch; padding-left: 20px; }
+.remarques li { margin: 6px 0; }
+
+.action {
+  background: var(--accent); color: #0d1220; border: none; border-radius: 6px;
+  padding: 9px 16px; font: inherit; font-weight: 600; cursor: pointer; margin-top: 6px;
+}
+.action:hover { filter: brightness(1.08); }
+
+footer {
+  margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--trait);
+  color: var(--doux); font-size: 13px; max-width: 82ch;
+}
+
+/* --- onglet « Mes numéros » --- */
+.strategies { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 4px; }
+.strategie {
+  background: var(--fond-3); color: var(--doux); border: 1px solid var(--trait);
+  border-radius: 6px; padding: 7px 13px; font: inherit; font-size: 14px; cursor: pointer;
+}
+.strategie:hover { color: var(--texte); border-color: var(--accent); }
+.strategie.actif { background: var(--accent); color: #0d1220; border-color: var(--accent); font-weight: 600; }
+
+.tirage-propose { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
+.tirage-propose .boule, .tirage-propose .etoile {
+  display: flex; align-items: center; justify-content: center;
+  width: 46px; height: 46px; border-radius: 50%;
+  font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.tirage-propose .boule { background: var(--accent); color: #0d1220; }
+.tirage-propose .etoile { background: #e8c34a; color: #241c00; border-radius: 8px; }
+
+tr.retenu td { background: rgba(111, 168, 255, 0.09); }
+tr.retenu td:first-child { box-shadow: inset 2px 0 0 var(--accent); }
+
+.action:disabled { opacity: 0.6; cursor: progress; }

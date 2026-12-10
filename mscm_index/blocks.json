@@ -1,0 +1,592 @@
+[
+  {
+    "id": "lotterie",
+    "file": "src/main.tsx",
+    "start_line": 1,
+    "end_line": 19,
+    "role": "orchestration",
+    "layer": "ui",
+    "do": "demarrer_application",
+    "human": "Point d'entrée : monte l'application Lotterie dans la page — l'outil honnête sur les probabilités d'une loterie."
+  },
+  {
+    "id": "lotterie.app",
+    "file": "src/App.tsx",
+    "start_line": 22,
+    "end_line": 142,
+    "role": "ui",
+    "layer": "ui",
+    "do": "orchestrer_onglets",
+    "human": "Coquille de l'application : choix du format, import CSV, et bascule entre les cinq onglets (cotes, historique, numéros, espérance, grille)."
+  },
+  {
+    "id": "lotterie.backtest",
+    "file": "src/core/backtest.ts",
+    "start_line": 1,
+    "end_line": 61,
+    "role": "donnee",
+    "layer": "core",
+    "do": "rejouer_strategies_historique",
+    "human": "Le juge de paix : rejoue chaque stratégie sur tout l'historique sans jamais regarder l'avenir, et mesure si elle bat le hasard."
+  },
+  {
+    "id": "lotterie.backtest.backtester",
+    "file": "src/core/backtest.ts",
+    "start_line": 105,
+    "end_line": 172,
+    "role": "donnee",
+    "layer": "core",
+    "do": "backtester_strategie",
+    "human": "Rejoue une stratégie sur tout l'historique — chaque tirage jugé avec les seules données antérieures — et en tire rendement et gains réels."
+  },
+  {
+    "id": "lotterie.backtest.rangAtteint",
+    "file": "src/core/backtest.ts",
+    "start_line": 75,
+    "end_line": 104,
+    "role": "donnee",
+    "layer": "core",
+    "do": "resoudre_rang_atteint",
+    "human": "Le rang atteint par une grille selon ses bons numéros et complémentaires, ou null si elle ne gagne rien."
+  },
+  {
+    "id": "lotterie.backtest.varianceTrouves",
+    "file": "src/core/backtest.ts",
+    "start_line": 62,
+    "end_line": 74,
+    "role": "donnee",
+    "layer": "core",
+    "do": "calculer_variance_trouves",
+    "human": "Variance du nombre de bons numéros sous loi hypergéométrique, pour juger si un écart veut dire quelque chose."
+  },
+  {
+    "id": "lotterie.backtest.verdictBacktest",
+    "file": "src/core/backtest.ts",
+    "start_line": 173,
+    "end_line": 186,
+    "role": "donnee",
+    "layer": "core",
+    "do": "formuler_verdict_backtest",
+    "human": "Verdict lisible d'un backtest, seuil à deux erreurs-types dans les deux sens."
+  },
+  {
+    "id": "lotterie.combinatoire",
+    "file": "src/core/combinatoire.ts",
+    "start_line": 1,
+    "end_line": 20,
+    "role": "donnee",
+    "layer": "core",
+    "do": "calculer_combinatoire_exacte",
+    "human": "Combinatoire en arithmétique entière : coefficients binomiaux et nombre de grilles, sans la moindre erreur d'arrondi."
+  },
+  {
+    "id": "lotterie.combinatoire.binom",
+    "file": "src/core/combinatoire.ts",
+    "start_line": 21,
+    "end_line": 52,
+    "role": "donnee",
+    "layer": "core",
+    "do": "calculer_coefficient_binomial",
+    "human": "Coefficient binomial C(n,k) en bigint ; renvoie 0 si k est hors de [0, n]."
+  },
+  {
+    "id": "lotterie.combinatoire.nombreDeGrilles",
+    "file": "src/core/combinatoire.ts",
+    "start_line": 71,
+    "end_line": 80,
+    "role": "donnee",
+    "layer": "core",
+    "do": "compter_grilles",
+    "human": "Nombre total de grilles distinctes d'un format « k parmi n »."
+  },
+  {
+    "id": "lotterie.combinatoire.rapport",
+    "file": "src/core/combinatoire.ts",
+    "start_line": 53,
+    "end_line": 70,
+    "role": "donnee",
+    "layer": "core",
+    "do": "diviser_entiers_exacts",
+    "human": "Ramène le rapport de deux entiers exacts en flottant en gardant seize chiffres significatifs."
+  },
+  {
+    "id": "lotterie.cotes",
+    "file": "src/core/cotes.ts",
+    "start_line": 1,
+    "end_line": 39,
+    "role": "donnee",
+    "layer": "core",
+    "do": "calculer_cotes_exactes",
+    "human": "Les cotes exactes d'un format : probabilité de chaque rang, invariante, qu'aucun historique ne déplace."
+  },
+  {
+    "id": "lotterie.cotes.cotes",
+    "file": "src/core/cotes.ts",
+    "start_line": 85,
+    "end_line": 108,
+    "role": "donnee",
+    "layer": "core",
+    "do": "lister_cotes_rangs",
+    "human": "Les cotes de tous les rangs, du plus riche au plus pauvre (probabilité, une-chance-sur-N, grilles gagnantes)."
+  },
+  {
+    "id": "lotterie.cotes.grillesPossibles",
+    "file": "src/core/cotes.ts",
+    "start_line": 71,
+    "end_line": 84,
+    "role": "donnee",
+    "layer": "core",
+    "do": "compter_grilles_format",
+    "human": "Nombre de grilles distinctes du format, urnes principale et annexe multipliées."
+  },
+  {
+    "id": "lotterie.cotes.probaGagnerQuelqueChose",
+    "file": "src/core/cotes.ts",
+    "start_line": 109,
+    "end_line": 118,
+    "role": "donnee",
+    "layer": "core",
+    "do": "calculer_proba_gagner",
+    "human": "Probabilité de gagner quelque chose, tous rangs confondus."
+  },
+  {
+    "id": "lotterie.cotes.probaHypergeometrique",
+    "file": "src/core/cotes.ts",
+    "start_line": 40,
+    "end_line": 51,
+    "role": "donnee",
+    "layer": "core",
+    "do": "calculer_proba_hypergeometrique",
+    "human": "Probabilité d'obtenir exactement i bons parmi k tirés dans une urne de n."
+  },
+  {
+    "id": "lotterie.cotes.probaRang",
+    "file": "src/core/cotes.ts",
+    "start_line": 52,
+    "end_line": 70,
+    "role": "donnee",
+    "layer": "core",
+    "do": "calculer_proba_rang",
+    "human": "Probabilité d'un rang précis : i numéros principaux et j complémentaires, les deux urnes croisées."
+  },
+  {
+    "id": "lotterie.equite",
+    "file": "src/core/equite.ts",
+    "start_line": 1,
+    "end_line": 66,
+    "role": "donnee",
+    "layer": "core",
+    "do": "tester_equite_tirage",
+    "human": "Répond à « quels numéros sortent le plus ? » par un test du chi-deux — et le test retourne la question : les écarts sont du bruit."
+  },
+  {
+    "id": "lotterie.equite.attenteMoyenne",
+    "file": "src/core/equite.ts",
+    "start_line": 253,
+    "end_line": 264,
+    "role": "donnee",
+    "layer": "core",
+    "do": "calculer_attente_moyenne",
+    "human": "Attente moyenne avant qu'un numéro donné ressorte, sous tirage équitable."
+  },
+  {
+    "id": "lotterie.equite.gammaQ",
+    "file": "src/core/equite.ts",
+    "start_line": 67,
+    "end_line": 100,
+    "role": "donnee",
+    "layer": "core",
+    "do": "calculer_gamma_incomplete",
+    "human": "Fonction gamma incomplète régulière Q(a,x), par série ou fraction continue — socle de la p-valeur, sans dépendance."
+  },
+  {
+    "id": "lotterie.equite.lnGamma",
+    "file": "src/core/equite.ts",
+    "start_line": 101,
+    "end_line": 123,
+    "role": "donnee",
+    "layer": "core",
+    "do": "calculer_log_gamma",
+    "human": "Logarithme de la fonction gamma par l'approximation de Lanczos."
+  },
+  {
+    "id": "lotterie.equite.pValeurKhiDeux",
+    "file": "src/core/equite.ts",
+    "start_line": 124,
+    "end_line": 142,
+    "role": "donnee",
+    "layer": "core",
+    "do": "calculer_p_valeur",
+    "human": "p-valeur d'un chi-deux à df degrés de liberté."
+  },
+  {
+    "id": "lotterie.equite.retards",
+    "file": "src/core/equite.ts",
+    "start_line": 231,
+    "end_line": 252,
+    "role": "donnee",
+    "layer": "core",
+    "do": "calculer_retards",
+    "human": "Depuis combien de tirages chaque numéro n'est pas sorti — sachant que l'attente est sans mémoire."
+  },
+  {
+    "id": "lotterie.equite.testerEquite",
+    "file": "src/core/equite.ts",
+    "start_line": 143,
+    "end_line": 205,
+    "role": "donnee",
+    "layer": "core",
+    "do": "tester_equite_urne",
+    "human": "Teste l'équité d'une urne par le chi-deux : sorties par numéro, bande à 95 %, p-valeur et verdict lisible."
+  },
+  {
+    "id": "lotterie.equite.verdictDe",
+    "file": "src/core/equite.ts",
+    "start_line": 206,
+    "end_line": 230,
+    "role": "donnee",
+    "layer": "core",
+    "do": "formuler_verdict_equite",
+    "human": "Traduit une p-valeur en verdict honnête sur l'équité du tirage."
+  },
+  {
+    "id": "lotterie.esperance",
+    "file": "src/core/esperance.ts",
+    "start_line": 1,
+    "end_line": 70,
+    "role": "donnee",
+    "layer": "core",
+    "do": "calculer_esperance_grille",
+    "human": "Ce que rapporte une grille en moyenne, partage du gros lot compris — le chiffre qui dit si ça vaut le coup."
+  },
+  {
+    "id": "lotterie.esperance.calculerEsperance",
+    "file": "src/core/esperance.ts",
+    "start_line": 84,
+    "end_line": 129,
+    "role": "donnee",
+    "layer": "core",
+    "do": "calculer_esperance",
+    "human": "Espérance complète d'une grille : gains fixes, gros lot après partage, taux de retour et cagnotte d'équilibre."
+  },
+  {
+    "id": "lotterie.esperance.grillesPourUneChanceSurDeux",
+    "file": "src/core/esperance.ts",
+    "start_line": 130,
+    "end_line": 146,
+    "role": "donnee",
+    "layer": "core",
+    "do": "compter_grilles_pour_moitie",
+    "human": "Combien de grilles il faudrait jouer pour une chance sur deux de décrocher le gros lot sur un tirage."
+  },
+  {
+    "id": "lotterie.esperance.partAttendue",
+    "file": "src/core/esperance.ts",
+    "start_line": 71,
+    "end_line": 83,
+    "role": "donnee",
+    "layer": "core",
+    "do": "calculer_part_apres_partage",
+    "human": "Fraction moyenne du gros lot qu'on touche quand X autres gagnants suivent une loi de Poisson(λ)."
+  },
+  {
+    "id": "lotterie.esperance.tiragesPourUneChanceSurDeux",
+    "file": "src/core/esperance.ts",
+    "start_line": 147,
+    "end_line": 156,
+    "role": "donnee",
+    "layer": "core",
+    "do": "compter_tirages_pour_moitie",
+    "human": "Combien de tirages, une grille à chaque fois, pour atteindre une chance sur deux — traduit en années par l'appelant."
+  },
+  {
+    "id": "lotterie.formats",
+    "file": "src/core/formats.ts",
+    "start_line": 1,
+    "end_line": 95,
+    "role": "config",
+    "layer": "domain",
+    "do": "decrire_formats_loterie",
+    "human": "Décrit chaque loterie une seule fois (urnes, prix, rangs, colonnes CSV) ; tout le reste travaille sur cette description."
+  },
+  {
+    "id": "lotterie.formats.formatParId",
+    "file": "src/core/formats.ts",
+    "start_line": 96,
+    "end_line": 107,
+    "role": "config",
+    "layer": "domain",
+    "do": "resoudre_format",
+    "human": "Retrouve un format par son identifiant, ou lève si l'identifiant est inconnu."
+  },
+  {
+    "id": "lotterie.outilBacktest",
+    "file": "tools/backtest.ts",
+    "start_line": 1,
+    "end_line": 47,
+    "role": "orchestration",
+    "layer": "outil",
+    "do": "verifier_backtest_hors_interface",
+    "human": "Outil CLI : rejoue chaque stratégie sur tout l'historique et affiche le verdict, pour vérifier que l'interface ne ment pas."
+  },
+  {
+    "id": "lotterie.partage",
+    "file": "src/core/partage.ts",
+    "start_line": 1,
+    "end_line": 87,
+    "role": "donnee",
+    "layer": "core",
+    "do": "mesurer_partage_grille",
+    "human": "Le seul levier réel : combien de gens jouent la même grille, d'après les biais mesurés (dates, consécutifs) sur 682 tirages."
+  },
+  {
+    "id": "lotterie.partage.analyserGrille",
+    "file": "src/core/partage.ts",
+    "start_line": 136,
+    "end_line": 176,
+    "role": "donnee",
+    "layer": "core",
+    "do": "analyser_partage",
+    "human": "Juge une grille sur le seul critère qui varie — combien de gens la jouent — sans rien dire de sa probabilité de sortir."
+  },
+  {
+    "id": "lotterie.partage.coefficient",
+    "file": "src/core/partage.ts",
+    "start_line": 88,
+    "end_line": 116,
+    "role": "donnee",
+    "layer": "core",
+    "do": "choisir_palier",
+    "human": "Choisit le palier de coefficient dont le seuil s'applique à une valeur donnée."
+  },
+  {
+    "id": "lotterie.partage.grillePeuJouee",
+    "file": "src/core/partage.ts",
+    "start_line": 177,
+    "end_line": 199,
+    "role": "donnee",
+    "layer": "core",
+    "do": "proposer_grille_peu_jouee",
+    "human": "Propose une grille aussi peu jouée que possible — mêmes chances de sortir, davantage à toucher le jour où elle sort."
+  },
+  {
+    "id": "lotterie.partage.pairesConsecutives",
+    "file": "src/core/partage.ts",
+    "start_line": 117,
+    "end_line": 135,
+    "role": "donnee",
+    "layer": "core",
+    "do": "compter_paires_consecutives",
+    "human": "Combien de paires de numéros se suivent dans une grille."
+  },
+  {
+    "id": "lotterie.serveur",
+    "file": "server/static.mjs",
+    "start_line": 1,
+    "end_line": 79,
+    "role": "securite",
+    "layer": "infra",
+    "do": "servir_build_statique",
+    "human": "Serveur de production : sert uniquement dist/ en lecture seule, sans remontée hors racine ni exposition des sources Vite."
+  },
+  {
+    "id": "lotterie.strategies",
+    "file": "src/core/strategies.ts",
+    "start_line": 1,
+    "end_line": 85,
+    "role": "rule",
+    "layer": "core",
+    "do": "classer_numeros_par_strategie",
+    "human": "Classe les numéros selon chaque statistique de l'historique (chauds, froids, retard, affinités…) — classements réels, pouvoir prédictif nul."
+  },
+  {
+    "id": "lotterie.strategies.classerNumeros",
+    "file": "src/core/strategies.ts",
+    "start_line": 113,
+    "end_line": 214,
+    "role": "rule",
+    "layer": "core",
+    "do": "classer_numeros",
+    "human": "Classe les numéros d'une urne selon la stratégie choisie (chauds, froids, retard, affinités, hasard, peu-joué)."
+  },
+  {
+    "id": "lotterie.strategies.construireGrille",
+    "file": "src/core/strategies.ts",
+    "start_line": 215,
+    "end_line": 246,
+    "role": "rule",
+    "layer": "core",
+    "do": "construire_grille",
+    "human": "Compose une grille complète à partir du classement d'une stratégie."
+  },
+  {
+    "id": "lotterie.strategies.numerosDe",
+    "file": "src/core/strategies.ts",
+    "start_line": 97,
+    "end_line": 112,
+    "role": "rule",
+    "layer": "core",
+    "do": "extraire_numeros_tirage",
+    "human": "Extrait les numéros d'une urne (principale ou annexe) d'un tirage."
+  },
+  {
+    "id": "lotterie.strategies.strategieParId",
+    "file": "src/core/strategies.ts",
+    "start_line": 247,
+    "end_line": 258,
+    "role": "rule",
+    "layer": "core",
+    "do": "resoudre_strategie",
+    "human": "Retrouve la définition d'une stratégie par son identifiant, ou lève si inconnu."
+  },
+  {
+    "id": "lotterie.strategies.urneDe",
+    "file": "src/core/strategies.ts",
+    "start_line": 86,
+    "end_line": 96,
+    "role": "rule",
+    "layer": "core",
+    "do": "resoudre_urne",
+    "human": "Renvoie la spécification d'urne (principale ou annexe) d'un format."
+  },
+  {
+    "id": "lotterie.tirages",
+    "file": "src/core/tirages.ts",
+    "start_line": 1,
+    "end_line": 43,
+    "role": "donnee",
+    "layer": "domain",
+    "do": "lire_historique_officiel",
+    "human": "Lit le CSV officiel FDJ (point-virgule, BOM, gagnants et rapports par rang) et en tire les estimations d'affluence."
+  },
+  {
+    "id": "lotterie.tirages.champs",
+    "file": "src/core/tirages.ts",
+    "start_line": 44,
+    "end_line": 55,
+    "role": "donnee",
+    "layer": "domain",
+    "do": "decouper_ligne_csv",
+    "human": "Découpe une ligne CSV à point-virgule (les champs FDJ ne sont pas entre guillemets)."
+  },
+  {
+    "id": "lotterie.tirages.entier",
+    "file": "src/core/tirages.ts",
+    "start_line": 71,
+    "end_line": 96,
+    "role": "donnee",
+    "layer": "domain",
+    "do": "lire_entier",
+    "human": "Lit un entier strict d'une cellule CSV, ou null si ce n'est pas un nombre."
+  },
+  {
+    "id": "lotterie.tirages.estimerGrillesParGrosLots",
+    "file": "src/core/tirages.ts",
+    "start_line": 250,
+    "end_line": 272,
+    "role": "donnee",
+    "layer": "domain",
+    "do": "estimer_grilles_par_gros_lots",
+    "human": "Même estimation par une voie indépendante — le nombre de gros lots réellement tombés — pour contrôle croisé."
+  },
+  {
+    "id": "lotterie.tirages.estimerGrillesVendues",
+    "file": "src/core/tirages.ts",
+    "start_line": 218,
+    "end_line": 249,
+    "role": "donnee",
+    "layer": "domain",
+    "do": "estimer_grilles_vendues",
+    "human": "Estime les grilles vendues à partir d'un rang très fréquent : gagnants médians divisés par sa probabilité."
+  },
+  {
+    "id": "lotterie.tirages.lireCsvFdj",
+    "file": "src/core/tirages.ts",
+    "start_line": 97,
+    "end_line": 183,
+    "role": "donnee",
+    "layer": "domain",
+    "do": "importer_csv_fdj",
+    "human": "Importe un CSV FDJ pour un format donné, tirages valides d'un côté et lignes écartées motivées de l'autre."
+  },
+  {
+    "id": "lotterie.tirages.montant",
+    "file": "src/core/tirages.ts",
+    "start_line": 56,
+    "end_line": 70,
+    "role": "donnee",
+    "layer": "domain",
+    "do": "lire_montant",
+    "human": "Convertit un montant FDJ à virgule décimale en nombre, ou null si vide ou absent."
+  },
+  {
+    "id": "lotterie.tirages.rapportsMedians",
+    "file": "src/core/tirages.ts",
+    "start_line": 184,
+    "end_line": 217,
+    "role": "donnee",
+    "layer": "domain",
+    "do": "calculer_rapports_medians",
+    "human": "Rapport médian de chaque rang sur les tirages où il a été distribué — la médiane pour résister aux cagnottes géantes."
+  },
+  {
+    "id": "lotterie.vueCotes",
+    "file": "src/ui/Cotes.tsx",
+    "start_line": 8,
+    "end_line": 108,
+    "role": "ui",
+    "layer": "ui",
+    "do": "afficher_cotes",
+    "human": "Onglet « Les cotes » : le tableau des probabilités exactes, et ce que « une chance sur N » veut vraiment dire."
+  },
+  {
+    "id": "lotterie.vueEsperance",
+    "file": "src/ui/Esperance.tsx",
+    "start_line": 11,
+    "end_line": 139,
+    "role": "ui",
+    "layer": "ui",
+    "do": "afficher_esperance",
+    "human": "Onglet « L'espérance » : ce que rapporte une grille selon la cagnotte, et pourquoi le partage empêche l'espérance de devenir positive."
+  },
+  {
+    "id": "lotterie.vueGrille",
+    "file": "src/ui/Grille.tsx",
+    "start_line": 8,
+    "end_line": 136,
+    "role": "ui",
+    "layer": "ui",
+    "do": "afficher_grille",
+    "human": "Onglet « Votre grille » : compose une grille, mesure son indice de partage, et propose une grille peu jouée."
+  },
+  {
+    "id": "lotterie.vueHistorique",
+    "file": "src/ui/Historique.tsx",
+    "start_line": 8,
+    "end_line": 156,
+    "role": "ui",
+    "layer": "ui",
+    "do": "afficher_historique",
+    "human": "Onglet « L'historique » : le test d'équité, les sorties par numéro avec leur bande à 95 %, et le piège des comparaisons multiples."
+  },
+  {
+    "id": "lotterie.vueNumeros",
+    "file": "src/ui/Numeros.tsx",
+    "start_line": 14,
+    "end_line": 210,
+    "role": "ui",
+    "layer": "ui",
+    "do": "afficher_numeros",
+    "human": "Onglet « Mes numéros » : classe les numéros par stratégie, en sort une grille, et rejoue chaque méthode pour montrer qu'aucune ne bat le hasard."
+  },
+  {
+    "id": "lotterie.vueNumeros.alea",
+    "file": "src/ui/Numeros.tsx",
+    "start_line": 211,
+    "end_line": 221,
+    "role": "ui",
+    "layer": "ui",
+    "do": "generer_flux_reproductible",
+    "human": "Générateur pseudo-aléatoire graine — une même graine redonne la même grille."
+  }
+]

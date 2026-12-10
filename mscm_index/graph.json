@@ -1,0 +1,355 @@
+{
+  "nodes": [
+    "lotterie",
+    "lotterie.app",
+    "lotterie.backtest",
+    "lotterie.backtest.backtester",
+    "lotterie.backtest.rangAtteint",
+    "lotterie.backtest.varianceTrouves",
+    "lotterie.backtest.verdictBacktest",
+    "lotterie.combinatoire",
+    "lotterie.combinatoire.binom",
+    "lotterie.combinatoire.nombreDeGrilles",
+    "lotterie.combinatoire.rapport",
+    "lotterie.cotes",
+    "lotterie.cotes.cotes",
+    "lotterie.cotes.grillesPossibles",
+    "lotterie.cotes.probaGagnerQuelqueChose",
+    "lotterie.cotes.probaHypergeometrique",
+    "lotterie.cotes.probaRang",
+    "lotterie.equite",
+    "lotterie.equite.attenteMoyenne",
+    "lotterie.equite.gammaQ",
+    "lotterie.equite.lnGamma",
+    "lotterie.equite.pValeurKhiDeux",
+    "lotterie.equite.retards",
+    "lotterie.equite.testerEquite",
+    "lotterie.equite.verdictDe",
+    "lotterie.esperance",
+    "lotterie.esperance.calculerEsperance",
+    "lotterie.esperance.grillesPourUneChanceSurDeux",
+    "lotterie.esperance.partAttendue",
+    "lotterie.esperance.tiragesPourUneChanceSurDeux",
+    "lotterie.formats",
+    "lotterie.formats.formatParId",
+    "lotterie.outilBacktest",
+    "lotterie.partage",
+    "lotterie.partage.analyserGrille",
+    "lotterie.partage.coefficient",
+    "lotterie.partage.grillePeuJouee",
+    "lotterie.partage.pairesConsecutives",
+    "lotterie.serveur",
+    "lotterie.strategies",
+    "lotterie.strategies.classerNumeros",
+    "lotterie.strategies.construireGrille",
+    "lotterie.strategies.numerosDe",
+    "lotterie.strategies.strategieParId",
+    "lotterie.strategies.urneDe",
+    "lotterie.tirages",
+    "lotterie.tirages.champs",
+    "lotterie.tirages.entier",
+    "lotterie.tirages.estimerGrillesParGrosLots",
+    "lotterie.tirages.estimerGrillesVendues",
+    "lotterie.tirages.lireCsvFdj",
+    "lotterie.tirages.montant",
+    "lotterie.tirages.rapportsMedians",
+    "lotterie.vueCotes",
+    "lotterie.vueEsperance",
+    "lotterie.vueGrille",
+    "lotterie.vueHistorique",
+    "lotterie.vueNumeros",
+    "lotterie.vueNumeros.alea"
+  ],
+  "edges": [
+    {
+      "from": "lotterie",
+      "to": "lotterie.app",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie",
+      "to": "lotterie.backtest",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie",
+      "to": "lotterie.combinatoire",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie",
+      "to": "lotterie.cotes",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie",
+      "to": "lotterie.equite",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie",
+      "to": "lotterie.esperance",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie",
+      "to": "lotterie.formats",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie",
+      "to": "lotterie.outilBacktest",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie",
+      "to": "lotterie.partage",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie",
+      "to": "lotterie.serveur",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie",
+      "to": "lotterie.strategies",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie",
+      "to": "lotterie.tirages",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie",
+      "to": "lotterie.vueCotes",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie",
+      "to": "lotterie.vueEsperance",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie",
+      "to": "lotterie.vueGrille",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie",
+      "to": "lotterie.vueHistorique",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie",
+      "to": "lotterie.vueNumeros",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.backtest",
+      "to": "lotterie.backtest.backtester",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.backtest",
+      "to": "lotterie.backtest.rangAtteint",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.backtest",
+      "to": "lotterie.backtest.varianceTrouves",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.backtest",
+      "to": "lotterie.backtest.verdictBacktest",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.combinatoire",
+      "to": "lotterie.combinatoire.binom",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.combinatoire",
+      "to": "lotterie.combinatoire.nombreDeGrilles",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.combinatoire",
+      "to": "lotterie.combinatoire.rapport",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.cotes",
+      "to": "lotterie.cotes.cotes",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.cotes",
+      "to": "lotterie.cotes.grillesPossibles",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.cotes",
+      "to": "lotterie.cotes.probaGagnerQuelqueChose",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.cotes",
+      "to": "lotterie.cotes.probaHypergeometrique",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.cotes",
+      "to": "lotterie.cotes.probaRang",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.equite",
+      "to": "lotterie.equite.attenteMoyenne",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.equite",
+      "to": "lotterie.equite.gammaQ",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.equite",
+      "to": "lotterie.equite.lnGamma",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.equite",
+      "to": "lotterie.equite.pValeurKhiDeux",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.equite",
+      "to": "lotterie.equite.retards",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.equite",
+      "to": "lotterie.equite.testerEquite",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.equite",
+      "to": "lotterie.equite.verdictDe",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.esperance",
+      "to": "lotterie.esperance.calculerEsperance",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.esperance",
+      "to": "lotterie.esperance.grillesPourUneChanceSurDeux",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.esperance",
+      "to": "lotterie.esperance.partAttendue",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.esperance",
+      "to": "lotterie.esperance.tiragesPourUneChanceSurDeux",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.formats",
+      "to": "lotterie.formats.formatParId",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.partage",
+      "to": "lotterie.partage.analyserGrille",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.partage",
+      "to": "lotterie.partage.coefficient",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.partage",
+      "to": "lotterie.partage.grillePeuJouee",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.partage",
+      "to": "lotterie.partage.pairesConsecutives",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.strategies",
+      "to": "lotterie.strategies.classerNumeros",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.strategies",
+      "to": "lotterie.strategies.construireGrille",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.strategies",
+      "to": "lotterie.strategies.numerosDe",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.strategies",
+      "to": "lotterie.strategies.strategieParId",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.strategies",
+      "to": "lotterie.strategies.urneDe",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.tirages",
+      "to": "lotterie.tirages.champs",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.tirages",
+      "to": "lotterie.tirages.entier",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.tirages",
+      "to": "lotterie.tirages.estimerGrillesParGrosLots",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.tirages",
+      "to": "lotterie.tirages.estimerGrillesVendues",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.tirages",
+      "to": "lotterie.tirages.lireCsvFdj",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.tirages",
+      "to": "lotterie.tirages.montant",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.tirages",
+      "to": "lotterie.tirages.rapportsMedians",
+      "type": "parent"
+    },
+    {
+      "from": "lotterie.vueNumeros",
+      "to": "lotterie.vueNumeros.alea",
+      "type": "parent"
+    }
+  ]
+}

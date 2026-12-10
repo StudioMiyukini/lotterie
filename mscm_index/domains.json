@@ -1,0 +1,97 @@
+{
+  "app": [
+    "lotterie.app"
+  ],
+  "backtest": [
+    "lotterie.backtest",
+    "lotterie.backtest.backtester",
+    "lotterie.backtest.rangAtteint",
+    "lotterie.backtest.varianceTrouves",
+    "lotterie.backtest.verdictBacktest"
+  ],
+  "combinatoire": [
+    "lotterie.combinatoire",
+    "lotterie.combinatoire.binom",
+    "lotterie.combinatoire.nombreDeGrilles",
+    "lotterie.combinatoire.rapport"
+  ],
+  "cotes": [
+    "lotterie.cotes",
+    "lotterie.cotes.cotes",
+    "lotterie.cotes.grillesPossibles",
+    "lotterie.cotes.probaGagnerQuelqueChose",
+    "lotterie.cotes.probaHypergeometrique",
+    "lotterie.cotes.probaRang"
+  ],
+  "equite": [
+    "lotterie.equite",
+    "lotterie.equite.attenteMoyenne",
+    "lotterie.equite.gammaQ",
+    "lotterie.equite.lnGamma",
+    "lotterie.equite.pValeurKhiDeux",
+    "lotterie.equite.retards",
+    "lotterie.equite.testerEquite",
+    "lotterie.equite.verdictDe"
+  ],
+  "esperance": [
+    "lotterie.esperance",
+    "lotterie.esperance.calculerEsperance",
+    "lotterie.esperance.grillesPourUneChanceSurDeux",
+    "lotterie.esperance.partAttendue",
+    "lotterie.esperance.tiragesPourUneChanceSurDeux"
+  ],
+  "formats": [
+    "lotterie.formats",
+    "lotterie.formats.formatParId"
+  ],
+  "lotterie": [
+    "lotterie"
+  ],
+  "outilBacktest": [
+    "lotterie.outilBacktest"
+  ],
+  "partage": [
+    "lotterie.partage",
+    "lotterie.partage.analyserGrille",
+    "lotterie.partage.coefficient",
+    "lotterie.partage.grillePeuJouee",
+    "lotterie.partage.pairesConsecutives"
+  ],
+  "serveur": [
+    "lotterie.serveur"
+  ],
+  "strategies": [
+    "lotterie.strategies",
+    "lotterie.strategies.classerNumeros",
+    "lotterie.strategies.construireGrille",
+    "lotterie.strategies.numerosDe",
+    "lotterie.strategies.strategieParId",
+    "lotterie.strategies.urneDe"
+  ],
+  "tirages": [
+    "lotterie.tirages",
+    "lotterie.tirages.champs",
+    "lotterie.tirages.entier",
+    "lotterie.tirages.estimerGrillesParGrosLots",
+    "lotterie.tirages.estimerGrillesVendues",
+    "lotterie.tirages.lireCsvFdj",
+    "lotterie.tirages.montant",
+    "lotterie.tirages.rapportsMedians"
+  ],
+  "vueCotes": [
+    "lotterie.vueCotes"
+  ],
+  "vueEsperance": [
+    "lotterie.vueEsperance"
+  ],
+  "vueGrille": [
+    "lotterie.vueGrille"
+  ],
+  "vueHistorique": [
+    "lotterie.vueHistorique"
+  ],
+  "vueNumeros": [
+    "lotterie.vueNumeros",
+    "lotterie.vueNumeros.alea"
+  ]
+}
